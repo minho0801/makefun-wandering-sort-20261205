@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Wandering Sort</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="press.css">
+<script defer src="edition.js"></script>
+<script defer src="proofroom.js"></script>
+</head>
+<body>
+<main class="sheet">
+  <header class="mast">
+    <div><div class="overline"><span class="rule"></span> THE MIDNIGHT PRESS <span class="rule"></span></div>
+    <h1>The Wandering Sort</h1><p class="deck">One letter moves. <em>Two meanings change.</em></p></div>
+    <div class="stamp" aria-hidden="true"><span>LETTER<br>IN TRANSIT</span><b>A ↗</b></div>
+  </header>
+  <section class="how" aria-label="How to play">
+    <div><small>01 / LIFT</small><strong>Take one letter</strong><p>Pick a tile from the left word.</p></div>
+    <div><small>02 / SET</small><strong>Drop it into a gap</strong><p>Keep all other letters in order.</p></div>
+    <div><small>03 / PROOF</small><strong>Match both clues</strong><p>Check the two new words together.</p></div>
+  </section>
+  <section id="intro" class="welcome">
+    <div><span class="eyebrow">THE COMPOSITOR'S DESK</span><h2 tabindex="-1" id="welcome-title">Can you save the edition?</h2><p>Six pairs need fixing. You can afford <strong>three bad proofs</strong>; the third closes the press.</p></div>
+    <button id="start" type="button" class="primary">Open the press <span aria-hidden="true">↗</span></button>
+  </section>
+  <section id="workroom" hidden>
+    <div class="jobline"><h2 id="job" tabindex="-1"></h2><div id="progress" class="progress" aria-hidden="true"></div><p id="ink" class="ink"></p></div>
+    <div class="words">
+      <section class="word donor" aria-labelledby="donor-title">
+        <p class="eyebrow" id="donor-title">LEFT / GIVE A LETTER</p><p id="left-clue" class="clue"></p>
+        <div id="letters" class="tiles" role="group" aria-label="Pick one letter to move"></div>
+      </section>
+      <div class="transfer" aria-hidden="true">→</div>
+      <section class="word receiver" aria-labelledby="receiver-title">
+        <p class="eyebrow" id="receiver-title">RIGHT / TAKE THAT LETTER</p><p id="right-clue" class="clue"></p>
+        <div id="gaps" class="tiles" role="group" aria-label="Choose a gap for the moved letter"></div>
+      </section>
+    </div>
+    <div class="proof" aria-label="Proof preview">
+      <div><span class="eyebrow">LIVE PROOF</span><p id="message" role="status" aria-atomic="true"></p></div>
+      <div class="result"><output id="left-preview"></output><span id="left-mark"></span></div>
+      <div class="result"><output id="right-preview"></output><span id="right-mark"></span></div>
+      <button id="check" type="button" class="primary">Check proof</button>
+    </div>
+  </section>
+  <section id="ending" class="welcome finale" hidden>
+    <div><span id="verdict" class="eyebrow"></span><h2 id="headline"></h2><p id="summary"></p><p id="reveal"></p></div>
+    <button id="reprint" type="button" class="primary">Start a fresh edition</button>
+  </section>
+  <footer><p><strong>Keys:</strong> <kbd>1</kbd>–<kbd>5</kbd> lift · <kbd>←</kbd> <kbd>→</kbd> pick a gap · <kbd>Enter</kbd> proof · <kbd>Esc</kbd> clear</p><button id="reset" type="button" class="plain" hidden>Restart edition</button></footer>
+</main>
+</body>
+</html>
